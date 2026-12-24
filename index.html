@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UAS Pengolahan Citra Digital - NPM 24</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Aplikasi Pengolahan Citra Digital (UAS)</h1>
+    <p>NIM: 2517051024 | Fitur Pilihan: Pelacakan Tepi | Bonus: Pemampatan Citra</p>
+  </header>
+
+  <main class="container">
+    <!-- PANEL KONTROL -->
+    <aside class="panel-kontrol">
+      <div class="grup-input">
+        <label for="inputGambar1">1. Pilih Gambar Utama:</label>
+        <input type="file" id="inputGambar1" accept="image/*" />
+      </div>
+
+      <div class="grup-input">
+        <label for="inputGambar2">2. Pilih Gambar Kedua (untuk Aritmetika & Logika):</label>
+        <input type="file" id="inputGambar2" accept="image/*" />
+      </div>
+
+      <hr />
+
+      <div class="grup-input">
+        <label for="pilihKategori">Kategori Fitur:</label>
+        <select id="pilihKategori">
+          <option value="asli">Asli (RGB)</option>
+          <option value="warna">Konversi Warna</option>
+          <option value="piksel">Operasi Piksel</option>
+          <option value="histogram">Histogram Citra</option>
+          <option value="geometri">Transformasi Geometri</option>
+          <option value="tepi">Pelacakan Tepi</option>
+          <option value="kompresi">Pemampatan Citra</option>
+        </select>
+      </div>
+
+      <div class="grup-input" id="wrapMetode" style="display: none;">
+        <label for="pilihMetode">Pilih Metode:</label>
+        <select id="pilihMetode"></select>
+      </div>
+
+      <!-- KONTROL PARAMETER DINAMIS -->
+      <div id="kontrolDinamis">
+        <div class="grup-input" id="wrapThreshold" style="display: none;">
+          <label for="sliderThreshold">Nilai Threshold (0-255): <span id="valThreshold">120</span></label>
+          <input type="range" id="sliderThreshold" min="0" max="255" value="120" />
+        </div>
+
+        <div class="grup-input" id="wrapBrightness" style="display: none;">
+          <label for="sliderBrightness">Brightness (-100 s/d 100): <span id="valBrightness">30</span></label>
+          <input type="range" id="sliderBrightness" min="-100" max="100" value="30" />
+        </div>
+
+        <div class="grup-input" id="wrapContrast" style="display: none;">
+          <label for="sliderContrast">Contrast (-100 s/d 100): <span id="valContrast">30</span></label>
+          <input type="range" id="sliderContrast" min="-100" max="100" value="30" />
+        </div>
+
+        <div class="grup-input" id="wrapGeometri" style="display: none;">
+          <label>Translasi X: <span id="valTx">50</span>px</label>
+          <input type="range" id="sliderTx" min="-200" max="200" value="50" />
+          <label>Translasi Y: <span id="valTy">30</span>px</label>
+          <input type="range" id="sliderTy" min="-200" max="200" value="30" />
+          <label>Rotasi: <span id="valRot">45</span>°</label>
+          <input type="range" id="sliderRot" min="-180" max="180" value="45" />
+          <label>Scaling: <span id="valScale">1.2</span>x</label>
+          <input type="range" id="sliderScale" min="0.2" max="2.5" step="0.1" value="1.2" />
+        </div>
+
+        <div class="grup-input" id="wrapJpeg" style="display: none;">
+          <label for="sliderQuality">Kualitas JPEG (Lossy): <span id="valQuality">0.3</span></label>
+          <input type="range" id="sliderQuality" min="0.05" max="1" step="0.05" value="0.3" />
+        </div>
+      </div>
+
+      <button id="btnProses" type="button">Proses / Terapkan</button>
+      <div id="infoOutput" class="info-box">Pilih gambar terlebih dahulu.</div>
+    </aside>
+
+    <!-- AREA CANVAS -->
+    <section class="area-canvas">
+      <div class="canvas-card">
+        <h3>Citra Asli</h3>
+        <canvas id="canvasAsli"></canvas>
+      </div>
+      <div class="canvas-card">
+        <h3 id="judulHasil">Hasil Pengolahan</h3>
+        <canvas id="canvasHasil"></canvas>
+      </div>
+      <div class="canvas-card" id="cardPembanding" style="display: none;">
+        <h3 id="judulPembanding">Pembanding (Prewitt)</h3>
+        <canvas id="canvasPembanding"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
